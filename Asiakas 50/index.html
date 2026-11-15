@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leipomo-kahvila Voisilmä – leipomo ja kahvila Seinäjoella</title>
+  <meta name="description" content="Leipomo-kahvila Voisilmä Seinäjoen keskustassa: tuoretta joka aamu, allergeenisuodatus ja juhlakakkujen tilaus.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <p><a href="index.html">🥐 Leipomo-kahvila Voisilmä</a></p>
+    <nav aria-label="Päävalikko">
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#order">Tilaa kakku</a></li>
+        <li><a href="#hours">Aukioloajat</a></li>
+        <li><a href="#contact">Yhteystiedot</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Tuoretta leipomosta joka aamu</h1>
+    <p>Leipomo-kahvila Voisilmä sijaitsee Seinäjoen keskustassa. Leivomme kaiken itse alusta alkaen joka aamu – voisarvista ja pullista aina juhlapöydän kakkuihin.</p>
+    <p>Tule aamukahville tai valitse herkut suoraan alta. Voit suodattaa valikoimaa vältettävien allergeenien mukaan.</p>
+
+    <section id="menu">
+      <h2>Päivän valikoima</h2>
+
+      <fieldset class="allergen-filter">
+        <legend>Valitse vältettävät allergeenit:</legend>
+        <label><input type="checkbox" name="allergen" value="gluteeni"> Gluteeni</label>
+        <label><input type="checkbox" name="allergen" value="laktoosi"> Laktoosi</label>
+        <label><input type="checkbox" name="allergen" value="pahkina"> Pähkinät</label>
+        <label><input type="checkbox" name="allergen" value="kananmuna"> Kananmuna</label>
+      </fieldset>
+
+      <p id="filter-status" role="status" aria-live="polite">Näytetään kaikki 6 tuotetta.</p>
+
+      <article data-allergens="gluteeni laktoosi kananmuna">
+        <h3>Voisilmäpulla</h3>
+        <p>Pehmeä kardemummapulla, jonka keskellä on runsas voi-sokerisilmä. Leivottu aamuvarhaisella.</p>
+        <p class="allergens">Sisältää: gluteeni, laktoosi, kananmuna</p>
+        <p class="price">3,80 €</p>
+      </article>
+
+      <article class="highlight" data-allergens="gluteeni laktoosi kananmuna">
+        <h3>Rapea voisarvi</h3>
+        <p>Leipomomme nimikkoleivonnainen: voilla leivottu, monikerroksinen ja rapeakuorinen croissant.</p>
+        <p class="allergens">Sisältää: gluteeni, laktoosi, kananmuna</p>
+        <p class="price">4,20 €</p>
+      </article>
+
+      <article data-allergens="laktoosi">
+        <h3>Gluteeniton mustikkapiirakka</h3>
+        <p>Mehevä kaurapohjainen piirakka kotimaisista metsämustikoista. Valmistettu ilman kananmunaa ja pähkinää.</p>
+        <p class="allergens">Sisältää: laktoosi (saatavilla laktoosittomana)</p>
+        <p class="price">4,90 €</p>
+      </article>
+
+      <article data-allergens="pahkina">
+        <h3>Vegaaninen taateli-suklaakakku</h3>
+        <p>Täyteläinen raakakakkupala ilman gluteenia, laktoosia tai kananmunaa. Sisältää hasselpähkinää.</p>
+        <p class="allergens">Sisältää: pähkinät</p>
+        <p class="price">5,50 €</p>
+      </article>
+
+      <article data-allergens="">
+        <h3>Kaurapuuro ja marjahillo</h3>
+        <p>Haudutettu kotimainen kaurapuuro ja itsetehty vadelmahillo. Sopii kaikille allergikoille.</p>
+        <p class="allergens">Ei sisällä yleisimpiä allergeeneja</p>
+        <p class="price">6,50 €</p>
+      </article>
+
+      <article data-allergens="gluteeni pahkina kananmuna">
+        <h3>Laktoositon mantelikakku</h3>
+        <p>Paahdetulla mantelilla ja vaniljakreemillä täytetty kahvikakku. Täysin laktoositon.</p>
+        <p class="allergens">Sisältää: gluteeni, pähkinät, kananmuna</p>
+        <p class="price">4,80 €</p>
+      </article>
+    </section>
+
+    <section id="order">
+      <h2>Tilaa kakku juhliin</h2>
+      <p>Täytä tilauspyyntö vähintään 3 arkipäivää ennen juhlia. Vahvistamme jokaisen tilauksen henkilökohtaisesti puhelimitse.</p>
+
+      <div id="form-feedback" tabindex="-1" role="alert" aria-live="assertive"></div>
+
+      <form id="cake-form" novalidate>
+        <div class="field">
+          <label for="customer-name">Nimi *</label>
+          <input type="text" id="customer-name" name="name" required autocomplete="name">
+          <span class="error-msg" id="err-name"></span>
+        </div>
+
+        <div class="field">
+          <label for="customer-phone">Puhelinnumero (vahvistusta varten) *</label>
+          <input type="tel" id="customer-phone" name="phone" required autocomplete="tel">
+          <span class="error-msg" id="err-phone"></span>
+        </div>
+
+        <div class="field">
+          <label for="pickup-date">Noutopäivä *</label>
+          <input type="date" id="pickup-date" name="date" required>
+          <span class="error-msg" id="err-date"></span>
+        </div>
+
+        <div class="field">
+          <label for="cake-size">Kakun koko *</label>
+          <select id="cake-size" name="size" required>
+            <option value="">Valitse koko...</option>
+            <option value="10 hlö (45 €)">10 henkilöä – 45 €</option>
+            <option value="15 hlö (62 €)">15 henkilöä – 62 €</option>
+            <option value="20 hlö (78 €)">20 henkilöä – 78 €</option>
+          </select>
+          <span class="error-msg" id="err-size"></span>
+        </div>
+
+        <div class="field">
+          <label for="cake-details">Maku ja erityisruokavaliot *</label>
+          <textarea id="cake-details" name="details" rows="3" required placeholder="Esim. mansikkakermakakku, gluteeniton ja laktoositon"></textarea>
+          <span class="error-msg" id="err-details"></span>
+        </div>
+
+        <button type="submit">Lähetä tilauspyyntö</button>
+      </form>
+    </section>
+
+    <section id="hours">
+      <h2>Aukioloajat</h2>
+      <table>
+        <caption>Leipomo-kahvila Voisilmän aukioloajat</caption>
+        <thead>
+          <tr>
+            <th scope="col">Päivä</th>
+            <th scope="col">Avoinna</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Maanantai–perjantai</td>
+            <td>7.30–17.00</td>
+          </tr>
+          <tr>
+            <td>Lauantai</td>
+            <td>9.00–15.00</td>
+          </tr>
+          <tr>
+            <td>Sunnuntai</td>
+            <td>Suljettu</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Juhlapyhinä palvelemme erikseen ilmoitettujen aikataulujen mukaisesti.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Yhteystiedot</h2>
+      <address>
+        Leipomo-kahvila Voisilmä<br>
+        Keskuskatu 10, 60100 Seinäjoki<br>
+        <a href="tel:+358407654321">040&nbsp;765&nbsp;4321</a><br>
+        <a href="mailto:hanna@kahvilavoisilma.example">hanna@kahvilavoisilma.example</a>
+      </address>
+      <p>Sisäänkäynti on esteetön. Tervetuloa herkuttelemaan!</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Leipomo-kahvila Voisilmä – Hanna Peltola, leipuri ja omistaja.</p>
+  </footer>
+</body>
+</html>
