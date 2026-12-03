@@ -1,5 +1,3 @@
-// Building the page's pieces from data.
-
 import { cleanText, formatPrice } from './format.js';
 
 const ALLERGEN_LABELS = {
@@ -41,7 +39,10 @@ export function makeCard(item) {
     const img = document.createElement('img');
     img.src = imgUrl;
     img.alt = cleanText(item?.name, 'Tuotekuva');
+    img.width = 480;
+    img.height = 360;
     img.loading = 'lazy';
+    img.decoding = 'async';
     img.addEventListener('error', () => img.remove());
     article.appendChild(img);
   }

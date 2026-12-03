@@ -1,10 +1,31 @@
-// The page: wires the modules together. The only file the HTML loads;
-// the browser follows the imports and loads the rest.
-
 import { PAGE_SIZE } from './config.js';
 import { apiUrl, getWithRetry } from './api.js';
 import { cleanText } from './format.js';
 import { makeCard, extractItemAllergens, isItemVegan, renderCustomerDetails } from './render.js';
+
+const FALLBACK_ITEMS = [
+  {
+    name: 'Voisilmäpulla',
+    description: 'Pehmeä kardemummapulla, jonka keskellä on runsas voi-sokerisilmä.',
+    allergens: ['gluteeni', 'laktoosi', 'kananmuna'],
+    vegan: false,
+    price: 3.8,
+  },
+  {
+    name: 'Vegaaninen taateli-suklaakakku',
+    description: 'Täyteläinen raakakakkupala ilman gluteenia, laktoosia tai kananmunaa.',
+    allergens: ['pähkinät'],
+    vegan: true,
+    price: 5.5,
+  },
+  {
+    name: 'Kaurapuuro ja marjahillo',
+    description: 'Haudutettu kotimainen kaurapuuro ja itsetehty vadelmahillo.',
+    allergens: [],
+    vegan: true,
+    price: 6.5,
+  },
+];
 
 const els = {
   special: document.querySelector('#special'),
@@ -61,7 +82,7 @@ function getFilteredItems(items) {
   });
 }
 
-function renderMenu() {
+function renderMenu({ isFallback = false } = {}) {
   els.menuList.replaceChildren();
 
   if (allLoadedItems.length === 0) {
@@ -82,16 +103,23 @@ function renderMenu() {
     return;
   }
 
-  const totalLabel =
-    typeof totalItemsCount === 'number'
-      ? `${allLoadedItems.length} / ${totalItemsCount} ladattu`
-      : `${allLoadedItems.length} ladattu`;
-
-  setStatus(
-    els.menuStatus,
-    `Näytetään ${visibleItems.length} tuotetta (${totalLabel}).`,
-    'info'
-  );
+  if (isFallback) {
+    setStatus(
+      els.menuStatus,
+      `Yhteys rajapintaan katkesi — näytetään varavalikoima (${visibleItems.length} tuotetta).`,
+      'error'
+    );
+  } else {
+    const totalLabel =
+      typeof totalItemsCount === 'number'
+        ? `${allLoadedItems.length} / ${totalItemsCount} ladattu`
+        : `${allLoadedItems.length} ladattu`;
+    setStatus(
+      els.menuStatus,
+      `Näytetään ${visibleItems.length} tuotetta (${totalLabel}).`,
+      'info'
+    );
+  }
 
   els.menuList.append(...visibleItems.map(makeCard));
   els.moreBtn.hidden = nextCursor == null;
@@ -106,7 +134,6 @@ async function loadMenu({ more = false } = {}) {
     allLoadedItems = [];
     nextCursor = null;
     totalItemsCount = null;
-    els.menuList.replaceChildren();
   }
 
   setStatus(els.menuStatus, 'Ladataan…', 'info');
@@ -131,11 +158,17 @@ async function loadMenu({ more = false } = {}) {
 
     renderMenu();
   } catch (error) {
-    const msg =
-      error?.status === 429
-        ? 'Palvelin rajoittaa pyyntöjä (429). Uudelleenyritykset lopetettiin — kokeile hetken kuluttua uudelleen.'
-        : 'Tuotteiden lataaminen epäonnistui. Tarkista yhteys ja yritä hetken kuluttua uudelleen.';
-    setStatus(els.menuStatus, msg, 'error');
+    if (!more) {
+      allLoadedItems = FALLBACK_ITEMS;
+      nextCursor = null;
+      renderMenu({ isFallback: true });
+    } else {
+      setStatus(
+        els.menuStatus,
+        'Lisätuotteiden lataaminen epäonnistui. Yritä hetken kuluttua uudelleen.',
+        'error'
+      );
+    }
     els.moreBtn.hidden = nextCursor == null;
   } finally {
     isLoadingMenu = false;
@@ -145,7 +178,6 @@ async function loadMenu({ more = false } = {}) {
 }
 
 async function loadCustomerInfo() {
-  els.customerContent.replaceChildren();
   setStatus(els.customerStatus, 'Ladataan…', 'info');
 
   try {
@@ -162,21 +194,17 @@ async function loadCustomerInfo() {
     }
 
     renderCustomerDetails(els.customerContent, cafe);
-
-    if (!els.customerContent.hasChildNodes()) {
-      setStatus(els.customerStatus, 'Asiakastietoja ei ole saatavilla.', 'info');
-    }
   } catch (error) {
-    const msg =
-      error?.status === 429
-        ? 'Asiakastietojen haku keskeytyi ruuhkan vuoksi (429). Yritä hetken kuluttua uudelleen.'
-        : 'Aukioloaikojen ja yhteystietojen lataaminen epäonnistui. Soita meille: 040 765 4321.';
-    setStatus(els.customerStatus, msg, 'error');
+    setStatus(
+      els.customerStatus,
+      'Ajantasaisten tietojen haku epäonnistui — näytetään perusaukioloajat.',
+      'error'
+    );
   }
 }
 
 document.querySelectorAll('input[name="allergen"], input[name="vegan"]').forEach((input) => {
-  input.addEventListener('change', renderMenu);
+  input.addEventListener('change', () => renderMenu());
 });
 
 els.moreBtn.addEventListener('click', () => {

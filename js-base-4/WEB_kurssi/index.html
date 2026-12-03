@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leipomo-kahvila Voisilmä — Menu ja juhlakakut</title>
+  <title>Leipomo-kahvila Voisilmä — Tuoreet leivonnaiset ja juhlakakut Seinäjoella</title>
+  <meta name="description" content="Leipomo-kahvila Voisilmä Seinäjoen keskustassa. Aamuvarhaisella leivotut pullat, gluteenittomat ja vegaaniset herkut allergeenisuodattimella sekä tilauskakut juhliin." />
+
+  <meta property="og:title" content="Leipomo-kahvila Voisilmä — Menu ja juhlakakut" />
+  <meta property="og:description" content="Tuoretta leivontaa joka aamu Seinäjoen keskustassa. Tarkista allergeenit ja tilaa juhlakakku." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fi_FI" />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./style.css" />
   <script type="module" src="./src/main.js"></script>
 </head>
@@ -13,7 +21,7 @@
       <p class="brand"><a href="./index.html">🥐 Leipomo-kahvila Voisilmä</a></p>
       <p class="tagline">Tuoretta leivontaa joka aamu Seinäjoen keskustassa.</p>
       <nav aria-label="Päävalikko">
-        <a href="#menu-osio">Menu</a> ·
+        <a href="./index.html" aria-current="page">Etusivu &amp; Menu</a> ·
         <a href="#aukioloajat-osio">Aukioloajat</a> ·
         <a href="#kakkutilaus-osio">Tilaa kakku</a>
       </nav>
@@ -22,7 +30,7 @@
     <main>
       <section id="menu-osio" aria-labelledby="menu-otsikko">
         <h1 id="menu-otsikko">Menu ja allergeenisuodatin</h1>
-        <p id="special" class="special"></p>
+        <p id="special" class="special">Päivän suositus: Aamulla uunista tullut kardemummavoisilmäpulla.</p>
 
         <fieldset>
           <legend>Vähennä / vältä (valitse allergeenit, joita et voi syödä)</legend>
@@ -56,8 +64,33 @@
           </div>
         </fieldset>
 
-        <p id="menu-tila" class="status-msg" role="status" aria-live="polite" hidden></p>
-        <div id="menu-lista" class="menu-grid"></div>
+        <p id="menu-tila" class="status-msg" role="status" aria-live="polite">
+          Näytetään vakiovalikoima (ota JavaScript käyttöön nähdäksesi päivän ajantasaisen listan).
+        </p>
+
+        <div id="menu-lista" class="menu-grid">
+          <article class="item-card">
+            <h3>Voisilmäpulla</h3>
+            <p>Pehmeä kardemummapulla, jonka keskellä on runsas voi-sokerisilmä.</p>
+            <p class="allergens">Sisältää: gluteeni, laktoosi, kananmuna</p>
+            <p class="price">3,80 €</p>
+          </article>
+          <article class="item-card">
+            <h3>Vegaaninen taateli-suklaakakku</h3>
+            <p>Täyteläinen raakakakkupala ilman gluteenia, laktoosia tai kananmunaa.</p>
+            <p class="allergens">Sisältää: pähkinät</p>
+            <span class="badge">Vegaaninen</span>
+            <p class="price">5,50 €</p>
+          </article>
+          <article class="item-card">
+            <h3>Kaurapuuro ja marjahillo</h3>
+            <p>Haudutettu kotimainen kaurapuuro ja itsetehty vadelmahillo.</p>
+            <p class="allergens">Ei sisällä yleisimpiä allergeeneja</p>
+            <span class="badge">Vegaaninen</span>
+            <p class="price">6,50 €</p>
+          </article>
+        </div>
+
         <div id="sivutus-alue" style="margin-top: 1rem;">
           <button type="button" id="nayta-lisaa-btn" hidden>Näytä lisää</button>
         </div>
@@ -66,12 +99,42 @@
       <section id="aukioloajat-osio" aria-labelledby="aukiolo-otsikko">
         <h2 id="aukiolo-otsikko">Aukioloajat ja yhteystiedot</h2>
         <p id="asiakastiedot-tila" class="status-msg" role="status" aria-live="polite" hidden></p>
-        <div id="asiakastiedot-sisalto"></div>
+        <div id="asiakastiedot-sisalto">
+          <table>
+            <caption>Leipomo-kahvila Voisilmän aukioloajat</caption>
+            <thead>
+              <tr>
+                <th scope="col">Päivä</th>
+                <th scope="col">Avoinna</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Maanantai–perjantai</td>
+                <td>7.30–17.00</td>
+              </tr>
+              <tr>
+                <td>Lauantai</td>
+                <td>9.00–15.00</td>
+              </tr>
+              <tr>
+                <td>Sunnuntai</td>
+                <td>Suljettu</td>
+              </tr>
+            </tbody>
+          </table>
+          <address>
+            <strong>Leipomo-kahvila Voisilmä</strong><br />
+            Keskuskatu 10, 60100 Seinäjoki<br />
+            <a href="tel:+358407654321">040 765 4321</a><br />
+            <a href="mailto:hanna@kahvilavoisilma.example">hanna@kahvilavoisilma.example</a>
+          </address>
+        </div>
       </section>
 
       <section id="kakkutilaus-osio" aria-labelledby="kakku-otsikko">
         <h2 id="kakku-otsikko">Tilaa kakku juhliin</h2>
-        <p>Jätä tilauspyyntö lomakkeella. Vahvistamme jokaisen tilauksen puhelimitse.</p>
+        <p>Jätä tilauspyyntö lomakkeella tai soita numeroon <a href="tel:+358407654321">040 765 4321</a>. Vahvistamme jokaisen tilauksen puhelimitse.</p>
 
         <div id="lomake-viesti" class="status-msg" role="status" tabindex="-1" aria-live="polite" hidden></div>
 
