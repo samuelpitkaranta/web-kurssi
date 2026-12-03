@@ -41,8 +41,18 @@ header {
   margin: 0;
 }
 
+.brand a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .tagline {
-  margin: 0.25rem 0 0;
+  margin: 0.25rem 0 0.75rem;
+}
+
+nav a {
+  color: var(--text);
+  font-weight: 600;
 }
 
 section {
@@ -92,10 +102,22 @@ label {
   background: var(--bg);
 }
 
+.item-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
 .item-card h3 {
   margin-top: 0;
   margin-bottom: 0.5rem;
   font-size: 1.15rem;
+}
+
+.price {
+  font-weight: 700;
 }
 
 .badge {
@@ -128,6 +150,11 @@ button:focus-visible {
   outline-offset: 0.125rem;
 }
 
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 .field {
   margin-bottom: 1rem;
 }
@@ -150,10 +177,19 @@ button:focus-visible {
   border-radius: 0.375rem;
 }
 
+.field-error {
+  display: block;
+  color: var(--error-text);
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
 .status-msg {
   padding: 0.75rem 1rem;
   border-radius: 0.375rem;
   margin: 0.75rem 0;
+  background: var(--bg);
+  border: 0.0625rem solid var(--border);
 }
 
 .status-error {
@@ -166,4 +202,17 @@ button:focus-visible {
   background: var(--ok-bg);
   color: var(--ok-text);
   border: 0.0625rem solid var(--ok-text);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 0.0625rem solid var(--border);
 }

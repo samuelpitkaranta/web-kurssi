@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Leipomo-kahvila Voisilmä — Menu ja juhlakakut</title>
   <link rel="stylesheet" href="./style.css" />
+  <script type="module" src="./src/main.js"></script>
 </head>
 <body>
   <div class="container">
     <header>
-      <p class="brand">🥐 Leipomo-kahvila Voisilmä</p>
+      <p class="brand"><a href="./index.html">🥐 Leipomo-kahvila Voisilmä</a></p>
       <p class="tagline">Tuoretta leivontaa joka aamu Seinäjoen keskustassa.</p>
       <nav aria-label="Päävalikko">
         <a href="#menu-osio">Menu</a> ·
@@ -21,6 +22,7 @@
     <main>
       <section id="menu-osio" aria-labelledby="menu-otsikko">
         <h1 id="menu-otsikko">Menu ja allergeenisuodatin</h1>
+        <p id="special" class="special"></p>
 
         <fieldset>
           <legend>Vähennä / vältä (valitse allergeenit, joita et voi syödä)</legend>
@@ -54,14 +56,16 @@
           </div>
         </fieldset>
 
-        <div id="menu-tila" aria-live="polite"></div>
+        <p id="menu-tila" class="status-msg" role="status" aria-live="polite" hidden></p>
         <div id="menu-lista" class="menu-grid"></div>
-        <div id="sivutus-alue" style="margin-top: 1rem;"></div>
+        <div id="sivutus-alue" style="margin-top: 1rem;">
+          <button type="button" id="nayta-lisaa-btn" hidden>Näytä lisää</button>
+        </div>
       </section>
 
       <section id="aukioloajat-osio" aria-labelledby="aukiolo-otsikko">
         <h2 id="aukiolo-otsikko">Aukioloajat ja yhteystiedot</h2>
-        <div id="asiakastiedot-tila" aria-live="polite"></div>
+        <p id="asiakastiedot-tila" class="status-msg" role="status" aria-live="polite" hidden></p>
         <div id="asiakastiedot-sisalto"></div>
       </section>
 
@@ -69,17 +73,19 @@
         <h2 id="kakku-otsikko">Tilaa kakku juhliin</h2>
         <p>Jätä tilauspyyntö lomakkeella. Vahvistamme jokaisen tilauksen puhelimitse.</p>
 
-        <div id="lomake-viesti" aria-live="polite"></div>
+        <div id="lomake-viesti" class="status-msg" role="status" tabindex="-1" aria-live="polite" hidden></div>
 
         <form id="kakkulomake" novalidate>
           <div class="field">
             <label for="tilaaja-nimi">Nimi *</label>
             <input type="text" id="tilaaja-nimi" name="name" required />
+            <small id="err-name" class="field-error"></small>
           </div>
 
           <div class="field">
             <label for="tilaaja-puhelin">Puhelinnumero (tilausvahvistusta varten) *</label>
             <input type="tel" id="tilaaja-puhelin" name="phone" required />
+            <small id="err-phone" class="field-error"></small>
           </div>
 
           <div class="field">
@@ -90,11 +96,13 @@
           <div class="field">
             <label for="juhla-paiva">Toivottu päivämäärä *</label>
             <input type="date" id="juhla-paiva" name="date" required />
+            <small id="err-date" class="field-error"></small>
           </div>
 
           <div class="field">
             <label for="kakku-tiedot">Kakun toiveet ja henkilömäärä *</label>
             <textarea id="kakku-tiedot" name="details" rows="4" required></textarea>
+            <small id="err-details" class="field-error"></small>
           </div>
 
           <button type="submit">Lähetä tilauspyyntö</button>
@@ -102,7 +110,5 @@
       </section>
     </main>
   </div>
-
-  <script src="./app.js"></script>
 </body>
 </html>
