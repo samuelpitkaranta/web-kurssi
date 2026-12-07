@@ -1,6 +1,3 @@
-// Turning data into text. Pure functions: same input, same output, no page,
-// no network. These are the easiest code in the world to test (STEP 4).
-
 const euros = new Intl.NumberFormat('fi-FI', { style: 'currency', currency: 'EUR' });
 
 export function cleanText(val, fallback = '') {

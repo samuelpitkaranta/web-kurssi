@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>404 – Sivua ei löytynyt | Leipomo-kahvila Voisilmä</title>
   <meta name="description" content="Etsimääsi sivua ei löytynyt Leipomo-kahvila Voisilmän sivustolta." />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
     :root {
       --bg: #f8f5fa;
@@ -85,8 +84,8 @@
 <body>
   <main>
     <p class="code">404</p>
-    <h1>Hups! Tätä sivua ei löytynyt uunista.</h1>
-    <p>Osoite saattaa olla virheellinen tai sivu on siirretty toiseen paikkaan.</p>
+    <h1>Sivua ei löytynyt</h1>
+    <p>Etsimääsi sivua ei ole olemassa tai se on siirretty.</p>
     <a id="home-link" class="btn" href="./index.html">Palaa etusivulle</a>
   </main>
 
@@ -97,7 +96,7 @@
       if (window.location.hostname.endsWith('github.io') && parts.length > 0) {
         link.href = '/' + parts[0] + '/';
       } else {
-        link.href = '/';
+        link.href = './index.html';
       }
     })();
   </script>
