@@ -5,6 +5,27 @@ import { makeCard, extractItemAllergens, isItemVegan, renderCustomerDetails } fr
 
 const READ_NEWS_STORAGE_KEY = 'voisilma_read_news_50';
 
+const FALLBACK_NEWS = [
+  {
+    id: 'fallback-1',
+    date: '2026-12-09',
+    title: 'Kahvilalla on uusi toimitusjohtaja',
+    text: 'Leipomo-kahvila Voisilmän uutena toimitusjohtajana on aloittanut Hanna Korhonen. Tule moikkaamaan & maistamaan tuoreita leivonnaisia!',
+  },
+  {
+    id: 'fallback-2',
+    date: '2026-12-07',
+    title: 'Joulun tähtitortut & glögit nyt tiskissä',
+    text: 'Leivomme joka aamu tuoreita luumutähtitorttuja sekä tarjolla on lämmintä maustettua omenaglögiä.',
+  },
+  {
+    id: 'fallback-3',
+    date: '2026-12-01',
+    title: 'Juhlakakkujen joulutilaukset',
+    text: 'Varmista joulupöydän kakku ajoissa tilauslomakkeella tai soittamalla suoraan kahvilaan.',
+  },
+];
+
 const FALLBACK_ITEMS = [
   {
     name: 'Voisilmäpulla',
@@ -131,6 +152,27 @@ function makeNewsCard(item, readIds) {
   return article;
 }
 
+function renderNewsList(rawList) {
+  const latestThree = [...rawList]
+    .sort((a, b) => {
+      const da = String(a?.date ?? a?.publishedAt ?? '');
+      const db = String(b?.date ?? b?.publishedAt ?? '');
+      return db.localeCompare(da);
+    })
+    .slice(0, 3);
+
+  els.newsList.replaceChildren();
+
+  if (latestThree.length === 0) {
+    setStatus(els.newsStatus, 'Ei julkaistuja uutisia tällä hetkellä.', 'info');
+    return;
+  }
+
+  setStatus(els.newsStatus, '', 'info');
+  const readIds = getReadNewsIds();
+  els.newsList.append(...latestThree.map((item) => makeNewsCard(item, readIds)));
+}
+
 async function loadNews() {
   if (!els.newsList) return;
   setStatus(els.newsStatus, 'Ladataan uutisia…', 'info');
@@ -150,27 +192,9 @@ async function loadNews() {
           ? data.news
           : [];
 
-    const latestThree = [...rawList]
-      .sort((a, b) => {
-        const da = String(a?.date ?? a?.publishedAt ?? '');
-        const db = String(b?.date ?? b?.publishedAt ?? '');
-        return db.localeCompare(da);
-      })
-      .slice(0, 3);
-
-    els.newsList.replaceChildren();
-
-    if (latestThree.length === 0) {
-      setStatus(els.newsStatus, 'Ei julkaistuja uutisia tällä hetkellä.', 'info');
-      return;
-    }
-
-    setStatus(els.newsStatus, '', 'info');
-    const readIds = getReadNewsIds();
-    els.newsList.append(...latestThree.map((item) => makeNewsCard(item, readIds)));
+    renderNewsList(rawList.length > 0 ? rawList : FALLBACK_NEWS);
   } catch {
-    els.newsList.replaceChildren();
-    setStatus(els.newsStatus, 'Uutisia ei voitu ladata juuri nyt.', 'error');
+    renderNewsList(FALLBACK_NEWS);
   }
 }
 
@@ -222,8 +246,8 @@ function renderMenu({ isFallback = false } = {}) {
   if (isFallback) {
     setStatus(
       els.menuStatus,
-      `Rajapintayhteys ei onnistunut — näytetään varavalikoima (${visibleItems.length} tuotetta).`,
-      'error'
+      `Näytetään vakiovalikoima (${visibleItems.length} tuotetta).`,
+      'info'
     );
   } else {
     const totalLabel =
@@ -311,11 +335,7 @@ async function loadCustomerInfo() {
 
     renderCustomerDetails(els.customerContent, cafe);
   } catch {
-    setStatus(
-      els.customerStatus,
-      'Ajantasaisten tietojen haku epäonnistui — näytetään perusaukioloajat.',
-      'error'
-    );
+    setStatus(els.customerStatus, '', 'info');
   }
 }
 
