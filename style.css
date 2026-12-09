@@ -24,8 +24,8 @@ body {
   font-family: system-ui, -apple-system, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
-  background-color: var(--bg);
-  color: var(--text);
+  background-color: #f8f5fa;
+  color: #301934;
 }
 
 .container {
@@ -34,7 +34,7 @@ body {
 }
 
 header {
-  border-bottom: 0.1875rem solid var(--accent);
+  border-bottom: 0.1875rem solid #c9971a;
   padding-bottom: 1rem;
   margin-bottom: 2rem;
 }
@@ -43,54 +43,56 @@ header {
   font-size: 2rem;
   font-weight: 700;
   margin: 0;
-  color: var(--text);
+  color: #301934;
 }
 
 .brand a {
-  color: var(--text);
+  color: #301934;
   text-decoration: none;
 }
 
 .tagline {
   margin: 0.25rem 0 0.75rem;
-  color: var(--text);
+  color: #301934;
 }
 
 nav a {
-  color: var(--text);
+  color: #301934;
   font-weight: 600;
-  text-decoration-color: var(--accent);
+  text-decoration-color: #c9971a;
   text-underline-offset: 0.2em;
 }
 
 nav a:hover,
 nav a:focus-visible {
-  background-color: var(--accent);
-  color: var(--text);
-  outline: 0.125rem solid var(--accent);
+  background-color: #c9971a;
+  color: #301934;
+  outline: 0.125rem solid #c9971a;
   border-radius: 0.2rem;
 }
 
 section {
-  background: var(--surface);
-  border: 0.0625rem solid var(--border);
+  background-color: #ffffff;
+  border: 0.0625rem solid #cbbad4;
   border-radius: 0.5rem;
   padding: 1.25rem;
   margin-bottom: 1.5rem;
+  color: #301934;
 }
 
 fieldset {
-  border: 0.0625rem solid var(--border);
+  border: 0.0625rem solid #cbbad4;
   border-radius: 0.375rem;
   padding: 1rem;
   margin: 0 0 1rem;
-  background: var(--bg);
+  background-color: #f8f5fa;
+  color: #301934;
 }
 
 legend {
   font-weight: 600;
   padding: 0 0.5rem;
-  color: var(--text);
+  color: #301934;
 }
 
 .filter-row {
@@ -104,7 +106,7 @@ label {
   align-items: center;
   gap: 0.4rem;
   cursor: pointer;
-  color: var(--text);
+  color: #301934;
 }
 
 .menu-grid {
@@ -114,12 +116,12 @@ label {
 }
 
 .item-card {
-  border: 0.0625rem solid var(--border);
-  border-left: 0.3125rem solid var(--accent);
+  border: 0.0625rem solid #cbbad4;
+  border-left: 0.3125rem solid #c9971a;
   border-radius: 0.375rem;
   padding: 1rem;
-  background: var(--bg);
-  color: var(--text);
+  background-color: #f8f5fa;
+  color: #301934;
 }
 
 .item-card img {
@@ -136,18 +138,18 @@ label {
   margin-top: 0;
   margin-bottom: 0.5rem;
   font-size: 1.15rem;
-  color: var(--text);
+  color: #301934;
 }
 
 .price {
   font-weight: 700;
-  color: var(--text);
+  color: #301934;
 }
 
 .badge {
   display: inline-block;
-  background: var(--accent);
-  color: var(--text);
+  background-color: #c9971a;
+  color: #301934;
   font-weight: 700;
   font-size: 0.85rem;
   padding: 0.15rem 0.5rem;
@@ -156,9 +158,9 @@ label {
 }
 
 button {
-  background-color: var(--text);
-  color: var(--bg);
-  border: 0.125rem solid var(--text);
+  background-color: #301934;
+  color: #f8f5fa;
+  border: 0.125rem solid #301934;
   border-radius: 0.375rem;
   padding: 0.6rem 1.1rem;
   font-size: 1rem;
@@ -169,10 +171,10 @@ button {
 
 button:hover,
 button:focus-visible {
-  background-color: var(--accent);
-  color: var(--text);
-  border-color: var(--text);
-  outline: 0.1875rem solid var(--accent);
+  background-color: #c9971a;
+  color: #301934;
+  border-color: #301934;
+  outline: 0.1875rem solid #c9971a;
   outline-offset: 0.125rem;
 }
 
@@ -189,7 +191,7 @@ button:disabled {
   display: block;
   margin-bottom: 0.35rem;
   font-weight: 600;
-  color: var(--text);
+  color: #301934;
 }
 
 .field input,
@@ -198,22 +200,22 @@ button:disabled {
   padding: 0.55rem;
   font-size: 1rem;
   font-family: inherit;
-  color: var(--text);
-  background: var(--bg);
-  border: 0.0625rem solid var(--border);
+  color: #301934;
+  background-color: #f8f5fa;
+  border: 0.0625rem solid #cbbad4;
   border-radius: 0.375rem;
 }
 
 .field input:focus,
 .field textarea:focus {
-  border-color: var(--text);
-  outline: 0.125rem solid var(--accent);
+  border-color: #301934;
+  outline: 0.125rem solid #c9971a;
   outline-offset: 0.0625rem;
 }
 
 .field-error {
   display: block;
-  color: var(--error-text);
+  color: #7a1212;
   font-weight: 600;
   margin-top: 0.25rem;
 }
@@ -222,21 +224,21 @@ button:disabled {
   padding: 0.75rem 1rem;
   border-radius: 0.375rem;
   margin: 0.75rem 0;
-  background: var(--bg);
-  color: var(--text);
-  border: 0.0625rem solid var(--accent);
+  background-color: #f8f5fa;
+  color: #301934;
+  border: 0.0625rem solid #c9971a;
 }
 
 .status-error {
-  background: var(--error-bg);
-  color: var(--error-text);
-  border: 0.0625rem solid var(--error-text);
+  background-color: #fdecec;
+  color: #7a1212;
+  border: 0.0625rem solid #7a1212;
 }
 
 .status-ok {
-  background: var(--ok-bg);
-  color: var(--ok-text);
-  border: 0.0625rem solid var(--ok-text);
+  background-color: #eef7f0;
+  color: #16532a;
+  border: 0.0625rem solid #16532a;
 }
 
 table {
@@ -249,8 +251,8 @@ th,
 td {
   text-align: left;
   padding: 0.5rem;
-  border-bottom: 0.0625rem solid var(--border);
-  color: var(--text);
+  border-bottom: 0.0625rem solid #cbbad4;
+  color: #301934;
 }
 
 .news-list {
@@ -259,18 +261,18 @@ td {
 }
 
 .news-card {
-  border: 0.0625rem solid var(--border);
-  border-left: 0.3125rem solid var(--accent);
+  border: 0.0625rem solid #cbbad4;
+  border-left: 0.3125rem solid #c9971a;
   border-radius: 0.375rem;
   padding: 1rem;
-  background: var(--bg);
-  color: var(--text);
+  background-color: #f8f5fa;
+  color: #301934;
   transition: opacity 0.2s ease;
 }
 
 .news-card[data-read="true"] {
   opacity: 0.58;
-  border-left-color: var(--border);
+  border-left-color: #cbbad4;
 }
 
 .news-date {
@@ -278,18 +280,18 @@ td {
   font-size: 0.9rem;
   font-weight: 600;
   margin-bottom: 0.25rem;
-  color: var(--text);
+  color: #301934;
 }
 
 .news-card h3 {
   margin: 0 0 0.5rem;
   font-size: 1.15rem;
-  color: var(--text);
+  color: #301934;
 }
 
 .news-card p {
   margin: 0 0 0.75rem;
-  color: var(--text);
+  color: #301934;
 }
 
 @media (prefers-reduced-motion: reduce) {
