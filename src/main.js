@@ -3,7 +3,7 @@ import { apiUrl, getWithRetry } from './api.js';
 import { cleanText, formatNewsDate } from './format.js';
 import { makeCard, extractItemAllergens, isItemVegan, renderCustomerDetails } from './render.js';
 
-const READ_NEWS_STORAGE_KEY = 'voisilma_read_news_50';
+const READ_NEWS_STORAGE_KEY = 'voisilma_read_news_7';
 
 const FALLBACK_NEWS = [
   {
