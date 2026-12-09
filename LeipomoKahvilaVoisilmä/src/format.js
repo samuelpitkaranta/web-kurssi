@@ -9,6 +9,18 @@ export function cleanText(val, fallback = '') {
   return str;
 }
 
+export function formatNewsDate(isoDate) {
+  const str = String(isoDate ?? '').trim();
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(str);
+  if (match) {
+    const year = match[1];
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    return `${day}.${month}.${year}`;
+  }
+  return str;
+}
+
 export function formatPrice(price) {
   if (price === null || price === undefined || price === '') return 'Kysy hintaa tiskiltä';
   if (typeof price === 'number' && !Number.isNaN(price)) {

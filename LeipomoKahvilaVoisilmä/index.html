@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leipomo-kahvila Voisilmä — Tuoreet leivonnaiset ja juhlakakut Seinäjoella</title>
-  <meta name="description" content="Leipomo-kahvila Voisilmä Seinäjoen keskustassa. Tuoreet leivonnaiset joka aamu, allergeeni- ja vegaanisuodatin sekä kakkutilaukset juhliin." />
+  <title>Leipomo-kahvila Voisilmä — Tuoreet leivonnaiset, uutiset ja juhlakakut</title>
+  <meta name="description" content="Leipomo-kahvila Voisilmä Seinäjoen keskustassa. Tuoreimmat uutiset, leivonnaiset allergeenisuodattimella sekä tilauskakut juhliin." />
 
   <meta property="og:title" content="Leipomo-kahvila Voisilmä — Menu ja juhlakakut" />
-  <meta property="og:description" content="Tuoretta leivontaa joka aamu Seinäjoen keskustassa. Suodata allergeenien mukaan ja tilaa kakku juhliin." />
+  <meta property="og:description" content="Tuoretta leivontaa joka aamu Seinäjoen keskustassa. Katso ajankohtaiset uutiset, suodata allergeenit ja tilaa kakku." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fi_FI" />
 
@@ -21,13 +21,20 @@
       <p class="brand"><a href="./index.html">🥐 Leipomo-kahvila Voisilmä</a></p>
       <p class="tagline">Tuoretta leivontaa joka aamu Seinäjoen keskustassa.</p>
       <nav aria-label="Päävalikko">
-        <a href="./index.html" aria-current="page">Menu</a> ·
+        <a href="#news-osio">Uutiset</a> ·
+        <a href="#menu-osio">Menu</a> ·
         <a href="#aukioloajat-osio">Aukioloajat</a> ·
         <a href="#kakkutilaus-osio">Tilaa kakku</a>
       </nav>
     </header>
 
     <main>
+      <section id="news-osio" aria-labelledby="news-otsikko">
+        <h2 id="news-otsikko">Ajankohtaista ja uutiset</h2>
+        <p id="news-tila" class="status-msg" role="status" aria-live="polite" hidden></p>
+        <div id="news" class="news-list"></div>
+      </section>
+
       <section id="menu-osio" aria-labelledby="menu-otsikko">
         <h1 id="menu-otsikko">Menu ja allergeenisuodatin</h1>
         <p id="special" class="special">Päivän suositus: Tuore voisilmäpulla suoraan aamun uunista.</p>

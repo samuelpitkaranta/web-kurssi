@@ -1,26 +1,28 @@
 import { PAGE_SIZE } from './config.js';
 import { apiUrl, getWithRetry } from './api.js';
-import { cleanText } from './format.js';
+import { cleanText, formatNewsDate } from './format.js';
 import { makeCard, extractItemAllergens, isItemVegan, renderCustomerDetails } from './render.js';
+
+const READ_NEWS_STORAGE_KEY = 'voisilma_read_news_50';
 
 const FALLBACK_ITEMS = [
   {
     name: 'Voisilmäpulla',
-    description: 'Pehmeä kardemummapulla, jonka keskellä on runsas voi-sokerisilmä.',
+    description: 'Kuohkea kardemummapulla runsaalla voi-sokerisilmällä.',
     allergens: ['gluteeni', 'laktoosi', 'kananmuna'],
     vegan: false,
     price: 3.8,
   },
   {
     name: 'Vegaaninen taateli-suklaakakku',
-    description: 'Täyteläinen raakakakkupala ilman gluteenia, laktoosia tai kananmunaa.',
+    description: 'Mehevä suklaakakkupala ilman gluteenia, laktoosia tai kananmunaa.',
     allergens: ['pähkinät'],
     vegan: true,
     price: 5.5,
   },
   {
     name: 'Kaurapuuro ja marjahillo',
-    description: 'Haudutettu kotimainen kaurapuuro ja itsetehty vadelmahillo.',
+    description: 'Haudutettu kaurapuuro ja kotimainen marjahillo.',
     allergens: [],
     vegan: true,
     price: 6.5,
@@ -28,6 +30,8 @@ const FALLBACK_ITEMS = [
 ];
 
 const els = {
+  newsStatus: document.querySelector('#news-tila'),
+  newsList: document.querySelector('#news'),
   special: document.querySelector('#special'),
   menuStatus: document.querySelector('#menu-tila'),
   menuList: document.querySelector('#menu-lista'),
@@ -56,6 +60,118 @@ function setStatus(el, text, type = 'info') {
   el.className = 'status-msg';
   if (type === 'error') el.classList.add('status-error');
   if (type === 'ok') el.classList.add('status-ok');
+}
+
+function getReadNewsIds() {
+  try {
+    const raw = localStorage.getItem(READ_NEWS_STORAGE_KEY);
+    const parsed = JSON.parse(raw);
+    return new Set(Array.isArray(parsed) ? parsed.map(String) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveReadNewsIds(idSet) {
+  try {
+    localStorage.setItem(READ_NEWS_STORAGE_KEY, JSON.stringify([...idSet]));
+  } catch {
+    // Ohitetaan jos localStorage on estetty
+  }
+}
+
+function makeNewsCard(item, readIds) {
+  const article = document.createElement('article');
+  article.className = 'news-card';
+
+  const id = String(item?.id ?? '');
+  article.dataset.id = id;
+
+  const isRead = readIds.has(id);
+  article.dataset.read = isRead ? 'true' : 'false';
+
+  const rawDate = String(item?.date ?? item?.publishedAt ?? item?.published_at ?? '');
+  if (rawDate) {
+    const timeEl = document.createElement('time');
+    timeEl.className = 'news-date';
+    timeEl.dateTime = rawDate;
+    timeEl.textContent = formatNewsDate(rawDate);
+    article.appendChild(timeEl);
+  }
+
+  const h3 = document.createElement('h3');
+  h3.textContent = String(item?.title ?? '');
+  article.appendChild(h3);
+
+  const bodyText = String(item?.text ?? item?.body ?? item?.content ?? '');
+  if (bodyText) {
+    const p = document.createElement('p');
+    p.textContent = bodyText;
+    article.appendChild(p);
+  }
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = isRead ? 'Luettu' : 'Merkitse luetuksi';
+  btn.disabled = isRead;
+  btn.setAttribute('aria-pressed', isRead ? 'true' : 'false');
+
+  btn.addEventListener('click', () => {
+    const updated = getReadNewsIds();
+    updated.add(id);
+    saveReadNewsIds(updated);
+
+    article.dataset.read = 'true';
+    btn.textContent = 'Luettu';
+    btn.disabled = true;
+    btn.setAttribute('aria-pressed', 'true');
+  });
+
+  article.appendChild(btn);
+  return article;
+}
+
+async function loadNews() {
+  if (!els.newsList) return;
+  setStatus(els.newsStatus, 'Ladataan uutisia…', 'info');
+
+  try {
+    const url = apiUrl('/news', { lang: 'fi' });
+    const data = await getWithRetry(url, {
+      onWait: (s) =>
+        setStatus(els.newsStatus, `Palvelin on ruuhkautunut (429). Yritetään uudelleen ${s} s kuluttua…`, 'info'),
+    });
+
+    const rawList = Array.isArray(data)
+      ? data
+      : Array.isArray(data?.items)
+        ? data.items
+        : Array.isArray(data?.news)
+          ? data.news
+          : [];
+
+    const latestThree = [...rawList]
+      .sort((a, b) => {
+        const da = String(a?.date ?? a?.publishedAt ?? '');
+        const db = String(b?.date ?? b?.publishedAt ?? '');
+        return db.localeCompare(da);
+      })
+      .slice(0, 3);
+
+    els.newsList.replaceChildren();
+
+    if (latestThree.length === 0) {
+      setStatus(els.newsStatus, 'Ei julkaistuja uutisia tällä hetkellä.', 'info');
+      return;
+    }
+
+    setStatus(els.newsStatus, '', 'info');
+    const readIds = getReadNewsIds();
+    els.newsList.append(...latestThree.map((item) => makeNewsCard(item, readIds)));
+  } catch {
+    els.newsList.replaceChildren();
+    setStatus(els.newsStatus, 'Uutisia ei voitu ladata juuri nyt.', 'error');
+  }
 }
 
 function getSelectedAllergens() {
@@ -106,7 +222,7 @@ function renderMenu({ isFallback = false } = {}) {
   if (isFallback) {
     setStatus(
       els.menuStatus,
-      `Yhteys rajapintaan katkesi — näytetään varavalikoima (${visibleItems.length} tuotetta).`,
+      `Rajapintayhteys ei onnistunut — näytetään varavalikoima (${visibleItems.length} tuotetta).`,
       'error'
     );
   } else {
@@ -157,7 +273,7 @@ async function loadMenu({ more = false } = {}) {
     }
 
     renderMenu();
-  } catch (error) {
+  } catch {
     if (!more) {
       allLoadedItems = FALLBACK_ITEMS;
       nextCursor = null;
@@ -194,7 +310,7 @@ async function loadCustomerInfo() {
     }
 
     renderCustomerDetails(els.customerContent, cafe);
-  } catch (error) {
+  } catch {
     setStatus(
       els.customerStatus,
       'Ajantasaisten tietojen haku epäonnistui — näytetään perusaukioloajat.',
@@ -270,5 +386,6 @@ els.form.addEventListener('submit', (e) => {
   els.form.reset();
 });
 
+loadNews();
 loadCustomerInfo();
 loadMenu();
