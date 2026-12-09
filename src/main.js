@@ -7,19 +7,19 @@ const READ_NEWS_STORAGE_KEY = 'voisilma_read_news_7';
 
 const FALLBACK_NEWS = [
   {
-    id: 'fallback-1',
+    id: 'news-1',
     date: '2026-12-09',
     title: 'Kahvilalla on uusi toimitusjohtaja',
     text: 'Leipomo-kahvila Voisilmän uutena toimitusjohtajana on aloittanut Hanna Korhonen. Tule moikkaamaan & maistamaan tuoreita leivonnaisia!',
   },
   {
-    id: 'fallback-2',
+    id: 'news-2',
     date: '2026-12-07',
     title: 'Joulun tähtitortut & glögit nyt tiskissä',
     text: 'Leivomme joka aamu tuoreita luumutähtitorttuja sekä tarjolla on lämmintä maustettua omenaglögiä.',
   },
   {
-    id: 'fallback-3',
+    id: 'news-3',
     date: '2026-12-01',
     title: 'Juhlakakkujen joulutilaukset',
     text: 'Varmista joulupöydän kakku ajoissa tilauslomakkeella tai soittamalla suoraan kahvilaan.',
